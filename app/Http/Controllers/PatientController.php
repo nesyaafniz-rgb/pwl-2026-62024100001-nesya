@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Patient;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class PatientController extends Controller
@@ -17,7 +18,7 @@ class PatientController extends Controller
 
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                ->orWhere('medical_record_number', 'like', "%{$search}%");
+                    ->orWhere('medical_record_number', 'like', "%{$search}%");
             });
         }
 
@@ -57,7 +58,12 @@ class PatientController extends Controller
             'birth_date' => 'required|date',
             'address' => 'nullable|string',
             'phone' => 'nullable|max:20',
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
         ]);
+
+        if ($request->hasFile('photo')) {
+            $validated['photo'] = $request->file('photo')->store('patients', 'public');
+        }
 
         Patient::create($validated);
 
@@ -89,7 +95,16 @@ class PatientController extends Controller
             'birth_date' => 'required|date',
             'address' => 'nullable|string',
             'phone' => 'nullable|max:20',
+            'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
         ]);
+
+        if ($request->hasFile('photo')) {
+            if ($pasien->photo) {
+                Storage::disk('public')->delete($pasien->photo);
+            }
+
+            $validated['photo'] = $request->file('photo')->store('patients', 'public');
+        }
 
         $pasien->update($validated);
 
@@ -100,6 +115,10 @@ class PatientController extends Controller
 
     public function destroy(Patient $pasien)
     {
+        if ($pasien->photo) {
+            Storage::disk('public')->delete($pasien->photo);
+        }
+
         $pasien->delete();
 
         return redirect()

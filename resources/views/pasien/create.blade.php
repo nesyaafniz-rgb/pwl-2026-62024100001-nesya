@@ -5,7 +5,7 @@
 @section('content')
 <h1>Tambah Pasien</h1>
 
-<form action="{{ route('pasien.store') }}" method="POST">
+<form action="{{ route('pasien.store') }}" method="POST" enctype="multipart/form-data">
     @csrf
 
     <div class="mb-3">
@@ -60,6 +60,14 @@
         <input type="text" name="phone" class="form-control"
             value="{{ old('phone') }}">
         @error('phone')
+            <div class="text-danger small">{{ $message }}</div>
+        @enderror
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Foto Pasien</label>
+        <input type="file" name="photo" class="form-control" accept=".jpg,.jpeg,.png">
+        @error('photo')
             <div class="text-danger small">{{ $message }}</div>
         @enderror
     </div>

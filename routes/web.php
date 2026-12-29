@@ -7,6 +7,7 @@ use App\Http\Controllers\ExaminationController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PoliController;
 use App\Http\Controllers\RegistrationController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -33,6 +34,7 @@ Route::middleware('auth')->group(function () {
     // Admin, Petugas Pendaftaran, dan Dokter
     Route::middleware('role:admin,registration,doctor')->group(function () {
         Route::get('/pendaftaran', [RegistrationController::class, 'index'])->name('pendaftaran.index');
+        Route::get('/laporan/pendaftaran', [ReportController::class, 'registrations'])->name('laporan.pendaftaran');
     });
 
     // Khusus Admin dan Petugas Pendaftaran

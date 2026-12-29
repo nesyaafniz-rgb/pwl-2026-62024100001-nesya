@@ -5,7 +5,7 @@
 @section('content')
 <h1>Edit Pasien</h1>
 
-<form action="{{ route('pasien.update', $pasien->id) }}" method="POST">
+<form action="{{ route('pasien.update', $pasien->id) }}" method="POST" enctype="multipart/form-data">
     @csrf
     @method('PUT')
 
@@ -65,7 +65,24 @@
         @enderror
     </div>
 
+    <div class="mb-3">
+        <label class="form-label">Foto Pasien</label>
+        @if ($pasien->photo)
+            <div class="mb-2">
+                <img src="{{ asset('storage/' . $pasien->photo) }}" alt="Foto pasien" width="120" class="img-thumbnail">
+            </div>
+        @else
+            <div class="text-muted small mb-2">Belum ada foto</div>
+        @endif
+        <input type="file" name="photo" class="form-control" accept=".jpg,.jpeg,.png">
+        @error('photo')
+            <div class="text-danger small">{{ $message }}</div>
+        @enderror
+    </div>
+
     <button type="submit" class="btn btn-primary">Update</button>
     <a href="{{ route('pasien.index') }}" class="btn btn-secondary">Batal</a>
 </form>
 @endsection
+```[cite: 18, 19]
+
