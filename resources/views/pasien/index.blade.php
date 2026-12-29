@@ -25,10 +25,10 @@
                 <div class="input-group">
                     <span class="input-group-text"><i class="bi bi-search"></i></span>
                     <input type="text"
-                           name="search"
-                           class="form-control"
-                           value="{{ request('search') }}"
-                           placeholder="Nama / No. RM">
+                        name="search"
+                        class="form-control"
+                        value="{{ request('search') }}"
+                        placeholder="Nama / No. RM">
                 </div>
             </div>
 

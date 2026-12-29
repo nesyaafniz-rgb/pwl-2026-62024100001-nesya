@@ -37,11 +37,17 @@ Route::middleware('auth')->group(function () {
     // Khusus Admin dan Petugas Pendaftaran
     Route::middleware('role:admin,registration')->group(function () {
         Route::resource('pasien', PatientController::class);
+
+        Route::get('/pendaftaran/create', [RegistrationController::class, 'create'])->name('pendaftaran.create');
+        Route::post('/pendaftaran', [RegistrationController::class, 'store'])->name('pendaftaran.store');
     });
 
     // Khusus Dokter
     Route::middleware('role:doctor')->group(function () {
         Route::get('/pemeriksaan', [ExaminationController::class, 'index'])->name('pemeriksaan.index');
+
+        Route::post('/pendaftaran/{registration}/start', [RegistrationController::class, 'start'])->name('pendaftaran.start');
+        Route::post('/pendaftaran/{registration}/complete', [RegistrationController::class, 'complete'])->name('pendaftaran.complete');
     });
 
     // Khusus Admin
