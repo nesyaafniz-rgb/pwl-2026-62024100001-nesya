@@ -25,14 +25,15 @@ Route::middleware('auth')->group(function () {
 
     // Semua user yang sudah login
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
     Route::resource('dokter', DoctorController::class);
     Route::resource('poli', PoliController::class);
-
-    Route::get('/pendaftaran', [RegistrationController::class, 'index'])->name('pendaftaran.index');
-
     Route::get('/jadwal', [ScheduleController::class, 'index'])->name('jadwal.index');
     Route::get('/jadwal/{hari}', [ScheduleController::class, 'show']);
+
+    // Admin, Petugas Pendaftaran, dan Dokter
+    Route::middleware('role:admin,registration,doctor')->group(function () {
+        Route::get('/pendaftaran', [RegistrationController::class, 'index'])->name('pendaftaran.index');
+    });
 
     // Khusus Admin dan Petugas Pendaftaran
     Route::middleware('role:admin,registration')->group(function () {
@@ -42,12 +43,15 @@ Route::middleware('auth')->group(function () {
         Route::post('/pendaftaran', [RegistrationController::class, 'store'])->name('pendaftaran.store');
     });
 
+    // Khusus Admin dan Dokter
+    Route::middleware('role:admin,doctor')->group(function () {
+        Route::patch('/pendaftaran/{registration}/start', [RegistrationController::class, 'start'])->name('pendaftaran.start');
+        Route::patch('/pendaftaran/{registration}/complete', [RegistrationController::class, 'complete'])->name('pendaftaran.complete');
+    });
+
     // Khusus Dokter
     Route::middleware('role:doctor')->group(function () {
         Route::get('/pemeriksaan', [ExaminationController::class, 'index'])->name('pemeriksaan.index');
-
-        Route::post('/pendaftaran/{registration}/start', [RegistrationController::class, 'start'])->name('pendaftaran.start');
-        Route::post('/pendaftaran/{registration}/complete', [RegistrationController::class, 'complete'])->name('pendaftaran.complete');
     });
 
     // Khusus Admin

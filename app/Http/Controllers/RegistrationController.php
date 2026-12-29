@@ -49,8 +49,8 @@ class RegistrationController extends Controller
         }
 
         // Filter tanggal
-        if ($request->filled('date')) {
-            $query->whereDate('registration_date', $request->date);
+        if ($request->filled('tanggal')) {
+            $query->whereDate('registration_date', $request->tanggal);
         }
 
         // Sorting terbaru/terlama

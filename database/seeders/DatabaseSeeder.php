@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             PatientSeeder::class,
             DoctorSeeder::class,
             RegistrationSeeder::class,
+            QueueSeeder::class,
         ]);
     }
 }

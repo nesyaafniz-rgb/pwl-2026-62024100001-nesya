@@ -29,7 +29,7 @@ class RegistrationSeeder extends Seeder
             null,
         ];
 
-        $statuses = ['waiting', 'done', 'cancelled', 'done', 'waiting'];
+        $statuses = ['waiting', 'completed', 'cancelled', 'completed', 'waiting'];
 
         for ($i = 0; $i < 24; $i++) {
             Registration::firstOrCreate(

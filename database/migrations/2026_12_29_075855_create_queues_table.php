@@ -13,12 +13,15 @@ return new class extends Migration
     {
         Schema::create('queues', function (Blueprint $table) {
             $table->id();
+
             $table->foreignId('registration_id')
                 ->unique()
                 ->constrained('registrations')
                 ->cascadeOnDelete();
+
             $table->unsignedInteger('queue_number');
             $table->string('status')->default('waiting');
+
             $table->timestamps();
         });
     }
